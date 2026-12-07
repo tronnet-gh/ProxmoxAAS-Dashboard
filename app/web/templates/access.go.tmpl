@@ -66,6 +66,25 @@
 			<img id="configure-btn" class="clickable" alt="change pool configuration" role="button" tabindex=0 src="websrc/images/actions/access/config.svg#symb">
 			<img id="delete-btn" class="clickable" alt="delete pool" role="button" tabindex=0 src="websrc/images/actions/access/delete-active.svg#symb">
 		</div>
+		<template id="delete-dialog">
+			<link rel="stylesheet" href="websrc/modules/w3.css">
+			<link rel="stylesheet" href="websrc/css/style.css">
+			<link rel="stylesheet" href="websrc/css/form.css">
+			<dialog class="w3-container w3-card w3-border-0">
+				<p class="w3-large" id="prompt">
+					Delete {{.PoolID}}
+				</p>
+				<div id="body">
+					<form method="dialog" class="input-grid" style="grid-template-columns: auto 1fr;" id="form">
+						<p>Are you sure you want to <strong>delete</strong> pool {{.PoolID}}? The pool must not contain any instances.</p>
+					</form>
+				</div>
+				<div id="controls" class="w3-center w3-container">
+					<button id="cancel" value="cancel" form="form" class="w3-button w3-margin" formnovalidate>CANCEL</button>
+					<button id="confirm" value="confirm" form="form" class="w3-button w3-margin">CONFIRM</button>
+				</div>
+			</dialog>
+		</template>
 	</template>
 </pool-card>
 {{end}}
@@ -113,6 +132,61 @@
 			<img id="configure-btn" class="clickable" alt="change group configuration" role="button" tabindex=0 src="websrc/images/actions/access/config.svg#symb">
 			<img id="delete-btn" class="clickable" alt="delete group" role="button" tabindex=0 src="websrc/images/actions/access/delete-active.svg#symb">
 		</div>
+		<template id="delete-dialog">
+			<link rel="stylesheet" href="websrc/modules/w3.css">
+			<link rel="stylesheet" href="websrc/css/style.css">
+			<link rel="stylesheet" href="websrc/css/form.css">
+			<dialog class="w3-container w3-card w3-border-0">
+				<p class="w3-large" id="prompt">
+					Delete {{ToString .Groupname}}
+				</p>
+				<div id="body">
+					<form method="dialog" class="input-grid" style="grid-template-columns: auto 1fr;" id="form">
+						<p>Are you sure you want to <strong>delete</strong> group {{ToString .Groupname}}?</p>
+					</form>
+				</div>
+				<div id="controls" class="w3-center w3-container">
+					<button id="cancel" value="cancel" form="form" class="w3-button w3-margin" formnovalidate>CANCEL</button>
+					<button id="confirm" value="confirm" form="form" class="w3-button w3-margin">CONFIRM</button>
+				</div>
+			</dialog>
+		</template>
+		<template id="config-dialog">
+			<link rel="stylesheet" href="websrc/modules/w3.css">
+			<link rel="stylesheet" href="websrc/css/style.css">
+			<link rel="stylesheet" href="websrc/css/form.css">
+			<dialog class="w3-container w3-card w3-border-0">
+				<p class="w3-large" id="prompt">
+					Configure {{ToString .Groupname}}
+				</p>
+				<div id="body">
+					<form method="dialog" class="input-grid" style="grid-template-columns: 1fr auto;" id="form">
+						<div id="members" style="display: contents;">
+							{{range .Users}}
+								<div class="member" style="display: contents;">
+									<p>{{ToString .}}</p>
+									<img class="clickable remove-member" style="height: 1lh; width: 1lh;" alt="remove {{ToString .}}" role="button" tabindex=0 src="websrc/images/actions/access/delete-active.svg#symb">
+									<input type="hidden" name="members" value="{{ToString .}}">
+								</div>
+							{{end}}
+						</div>
+						<select class="w3-select w3-border" id="new-member" aria-label="user to add"></select>
+						<img id="add-member" class="clickable" style="height: 1lh; width: 1lh;" alt="add member" role="button" tabindex=0 src="websrc/images/actions/access/add.svg#symb">
+						<template id="member-row">
+							<div class="member" style="display: contents;">
+								<p></p>
+								<img class="clickable remove-member" style="height: 1lh; width: 1lh;" alt="remove member" role="button" tabindex=0 src="websrc/images/actions/access/delete-active.svg#symb">
+								<input type="hidden" name="members">
+							</div>
+						</template>
+					</form>
+				</div>
+				<div id="controls" class="w3-center w3-container">
+					<button id="cancel" value="cancel" form="form" class="w3-button w3-margin" formnovalidate>CANCEL</button>
+					<button id="confirm" value="confirm" form="form" class="w3-button w3-margin">CONFIRM</button>
+				</div>
+			</dialog>
+		</template>
 	</template>
 </group-card>
 {{end}}
@@ -160,6 +234,49 @@
 			<img id="configure-btn" class="clickable" alt="change user configuration" role="button" tabindex=0 src="websrc/images/actions/access/config.svg#symb">
 			<img id="delete-btn" class="clickable" alt="delete user" role="button" tabindex=0 src="websrc/images/actions/access/delete-active.svg#symb">
 		</div>
+		<template id="delete-dialog">
+			<link rel="stylesheet" href="websrc/modules/w3.css">
+			<link rel="stylesheet" href="websrc/css/style.css">
+			<link rel="stylesheet" href="websrc/css/form.css">
+			<dialog class="w3-container w3-card w3-border-0">
+				<p class="w3-large" id="prompt">
+					Delete {{ToString .Username}}
+				</p>
+				<div id="body">
+					<form method="dialog" class="input-grid" style="grid-template-columns: auto 1fr;" id="form">
+						<p>Are you sure you want to <strong>delete</strong> user {{ToString .Username}}?</p>
+					</form>
+				</div>
+				<div id="controls" class="w3-center w3-container">
+					<button id="cancel" value="cancel" form="form" class="w3-button w3-margin" formnovalidate>CANCEL</button>
+					<button id="confirm" value="confirm" form="form" class="w3-button w3-margin">CONFIRM</button>
+				</div>
+			</dialog>
+		</template>
+		<template id="config-dialog">
+			<link rel="stylesheet" href="websrc/modules/w3.css">
+			<link rel="stylesheet" href="websrc/css/style.css">
+			<link rel="stylesheet" href="websrc/css/form.css">
+			<dialog class="w3-container w3-card w3-border-0">
+				<p class="w3-large" id="prompt">
+					Configure {{ToString .Username}}
+				</p>
+				<div id="body">
+					<form method="dialog" class="input-grid" style="grid-template-columns: auto 1fr;" id="form">
+						<label for="cn">First Name</label>
+						<input class="w3-input w3-border" name="cn" id="cn" type="text" value="{{.CN}}" required>
+						<label for="sn">Last Name</label>
+						<input class="w3-input w3-border" name="sn" id="sn" type="text" value="{{.SN}}" required>
+						<label for="mail">Email</label>
+						<input class="w3-input w3-border" name="mail" id="mail" type="email" value="{{.Mail}}" required>
+					</form>
+				</div>
+				<div id="controls" class="w3-center w3-container">
+					<button id="cancel" value="cancel" form="form" class="w3-button w3-margin" formnovalidate>CANCEL</button>
+					<button id="confirm" value="confirm" form="form" class="w3-button w3-margin">CONFIRM</button>
+				</div>
+			</dialog>
+		</template>
 	</template>
 </user-card>
 {{end}}

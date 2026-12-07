@@ -59,6 +59,8 @@ func Run() {
 	router.HandleFunc("GET /settings", routes.HandleGETSettings)
 	router.HandleFunc("GET /admin", routes.HandleGETAdmin)
 	router.HandleFunc("GET /admin/pools", routes.HandleGETAdminPoolsFragment)
+	router.HandleFunc("GET /admin/groups", routes.HandleGETAdminGroupsFragment)
+	router.HandleFunc("GET /admin/users", routes.HandleGETAdminUsersFragment)
 
 	server := paas.LoggingMiddleware(router)
 

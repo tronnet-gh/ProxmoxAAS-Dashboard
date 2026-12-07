@@ -90,8 +90,28 @@
 			<section>
 				<h2>Groups</h2>
 				<div class="w3-card w3-padding">
-					<div class="flex row nowrap" style="margin-top: 1em; padding: 8px 0;">
+					<div class="flex row nowrap" style="margin-top: 1em; justify-content: space-between;">
 						{{template "search-bar" Map "ID" "group-search" "Label" "groups" "Items" "#group-container > group-card" "Field" "name" "SortBy" "name"}}
+						<!--Add Group Button & Dialog Template-->
+						<button type="button" id="group-add" class="w3-button" aria-label="create new group">
+							<span class="large" style="margin: 0;">Create Group</span>
+							<img class="small" style="height: 1lh; width: 1lh;" alt="Create Group" aria-label="Create Group" src="websrc/images/actions/access/add.svg#symb">
+						</button>
+						<template id="create-group-dialog">
+							<dialog class="w3-container w3-card w3-border-0">
+								<p class="w3-large" id="prompt">Create New Group</p>
+								<div id="body">
+									<form method="dialog" class="input-grid" style="grid-template-columns: auto 1fr;" id="form">
+										<label for="groupname">Group Name</label>
+										<input class="w3-input w3-border" name="groupname" id="groupname" type="text" placeholder="gid-realm" required>
+									</form>
+								</div>
+								<div id="controls" class="w3-center w3-container">
+									<button id="cancel" type="submit" value="cancel" form="form" class="w3-button w3-margin"  formnovalidate>CANCEL</button>
+									<button id="confirm" type="submit" value="confirm" form="form" class="w3-button w3-margin" >CONFIRM</button>
+								</div>
+							</dialog>
+						</template>
 					</div>
 					<div id="group-table">
 						<div id="group-table-header">
@@ -111,8 +131,36 @@
 			<section>
 				<h2>Users</h2>
 				<div class="w3-card w3-padding">
-					<div class="flex row nowrap" style="margin-top: 1em; padding: 8px 0;">
+					<div class="flex row nowrap" style="margin-top: 1em; justify-content: space-between;">
 						{{template "search-bar" Map "ID" "user-search" "Label" "users" "Items" "#user-container > user-card" "Field" "name" "SortBy" "name"}}
+						<!--Add User Button & Dialog Template-->
+						<button type="button" id="user-add" class="w3-button" aria-label="create new user">
+							<span class="large" style="margin: 0;">Create User</span>
+							<img class="small" style="height: 1lh; width: 1lh;" alt="Create User" aria-label="Create User" src="websrc/images/actions/access/add.svg#symb">
+						</button>
+						<template id="create-user-dialog">
+							<dialog class="w3-container w3-card w3-border-0">
+								<p class="w3-large" id="prompt">Create New User</p>
+								<div id="body">
+									<form method="dialog" class="input-grid" style="grid-template-columns: auto 1fr;" id="form">
+										<label for="username">Username</label>
+										<input class="w3-input w3-border" name="username" id="username" type="text" placeholder="userid@realm" required>
+										<label for="cn">First Name</label>
+										<input class="w3-input w3-border" name="cn" id="cn" type="text" required>
+										<label for="sn">Last Name</label>
+										<input class="w3-input w3-border" name="sn" id="sn" type="text" required>
+										<label for="mail">Email</label>
+										<input class="w3-input w3-border" name="mail" id="mail" type="email" required>
+										<label for="password">Password</label>
+										<input class="w3-input w3-border" name="password" id="password" type="password" autocomplete="new-password" required>
+									</form>
+								</div>
+								<div id="controls" class="w3-center w3-container">
+									<button id="cancel" type="submit" value="cancel" form="form" class="w3-button w3-margin"  formnovalidate>CANCEL</button>
+									<button id="confirm" type="submit" value="confirm" form="form" class="w3-button w3-margin" >CONFIRM</button>
+								</div>
+							</dialog>
+						</template>
 					</div>
 					<div id="user-table">
 						<div id="user-table-header">

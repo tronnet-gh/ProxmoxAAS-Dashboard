@@ -95,6 +95,42 @@ func HandleGETAdminPoolsFragment(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func HandleGETAdminGroupsFragment(w http.ResponseWriter, r *http.Request) {
+	auth, err := common.GetAuthFromRequest(r)
+	if err == nil { // user should be authed, try to return groups fragment
+		groups, err := GetAdminGroups(auth)
+		if err != nil {
+			common.HandleNonFatalError(w, err)
+			return
+		}
+
+		paas.HTTPExecuteHTMLFragmentTemplate(w, common.TMPL, "html/admin-groups.go.tmpl", map[string]any{
+			"groups": groups,
+		})
+	} else { // return 401
+		w.WriteHeader(http.StatusUnauthorized)
+		return
+	}
+}
+
+func HandleGETAdminUsersFragment(w http.ResponseWriter, r *http.Request) {
+	auth, err := common.GetAuthFromRequest(r)
+	if err == nil { // user should be authed, try to return users fragment
+		users, err := GetAdminUsers(auth)
+		if err != nil {
+			common.HandleNonFatalError(w, err)
+			return
+		}
+
+		paas.HTTPExecuteHTMLFragmentTemplate(w, common.TMPL, "html/admin-users.go.tmpl", map[string]any{
+			"users": users,
+		})
+	} else { // return 401
+		w.WriteHeader(http.StatusUnauthorized)
+		return
+	}
+}
+
 func GetAdminPools(auth paas.Auth) (map[string]AdminPool, []AdminResourceHeader, error) {
 	pools := map[string]AdminPool{}
 
