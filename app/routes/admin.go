@@ -15,7 +15,7 @@ type AdminPool struct {
 	paas.Pool     `mapstructure:",squash"`
 	ClientGroups  []paas.Group
 	AdminGroups   []paas.Group
-	ResourceCells []string // one cell per AdminResourceHeader, in the same order
+	ResourceCells []string
 }
 
 type AdminGroup struct {

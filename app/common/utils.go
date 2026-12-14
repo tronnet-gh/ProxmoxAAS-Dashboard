@@ -156,6 +156,14 @@ func LoadHTML(html map[string]StaticFile) *template.Template {
 			}
 			return s.String(), nil
 		},
+		"MarshallJson": func(item any) (string, error) {
+			x, err := json.Marshal(item)
+			return string(x), err
+		},
+		"MarshallJsonPretty": func(item any) (string, error) {
+			x, err := json.MarshalIndent(item, "", "\t")
+			return string(x), err
+		},
 	}
 	root := template.New("").Funcs(funcMap)
 	if err := LoadAndAddToRoot(funcMap, root, html); err != nil {

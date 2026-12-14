@@ -22,6 +22,17 @@ class PoolCard extends HTMLElement {
 		const internals = this.attachInternals();
 		this.shadowRoot = internals.shadowRoot;
 
+		const configButton = this.shadowRoot.querySelector("#configure-btn");
+		if (configButton.classList.contains("clickable")) {
+			configButton.onclick = this.handleConfigButton.bind(this);
+			configButton.onkeydown = (event) => {
+				if (event.key === "Enter") {
+					event.preventDefault();
+					this.handleConfigButton();
+				}
+			};
+		}
+
 		const deleteButton = this.shadowRoot.querySelector("#delete-btn");
 		if (deleteButton.classList.contains("clickable")) {
 			deleteButton.onclick = this.handleDeleteButton.bind(this);
@@ -36,6 +47,28 @@ class PoolCard extends HTMLElement {
 
 	get name () {
 		return this.dataset.name;
+	}
+
+	handleConfigButton () {
+		const template = this.shadowRoot.querySelector("#config-dialog");
+		// members when the dialog was opened, compared against the final member list on confirm
+		const initialMembers = [];
+		template.content.querySelectorAll("input[name=members]").forEach((input) => {
+			initialMembers.push(input.value);
+		});
+
+		const d = dialog(template, async (result, form) => {
+			if (result === "confirm") {
+				const body = {
+					config: form.get("config")
+				};
+				const response = await requestAPI(`/access/pools/${encodeURIComponent(this.name)}/modify`, "POST", config);
+				if (response.status !== 200) {
+					error(`Attempted to modify pool ${this.name} but got: ${response.status} ${response.error !== undefined ? response.error : ""}`);
+				}
+				refreshPools();
+			}
+		});
 	}
 
 	handleDeleteButton () {

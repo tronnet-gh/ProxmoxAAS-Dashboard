@@ -76,7 +76,7 @@
 				</p>
 				<div id="body">
 					<form method="dialog" class="input-grid" style="grid-template-columns: auto 1fr;" id="form">
-						<p>Are you sure you want to <strong>delete</strong> pool {{.PoolID}}? The pool must not contain any instances.</p>
+						<p>Are you sure you want to <strong>delete</strong> pool {{.PoolID}}?</p>
 					</form>
 				</div>
 				<div id="controls" class="w3-center w3-container">
@@ -85,6 +85,26 @@
 				</div>
 			</dialog>
 		</template>
+		<template id="config-dialog">
+			<link rel="stylesheet" href="websrc/modules/w3.css">
+			<link rel="stylesheet" href="websrc/css/style.css">
+			<link rel="stylesheet" href="websrc/css/form.css">
+			<dialog class="w3-container w3-card w3-border-0" style="max-width: unset;">
+				<p class="w3-large" id="prompt">
+					Configure {{.PoolID}}
+				</p>
+				<div id="body">
+					<form method="dialog" class="input-grid" style="grid-template-columns: 1fr auto;" id="form">
+						<textarea class="w3-input w3-border" name="config" id="config" rows=32 cols=120 required>{{MarshallJsonPretty .Config}}</textarea>
+					</form>
+				</div>
+				<div id="controls" class="w3-center w3-container">
+					<button id="cancel" value="cancel" form="form" class="w3-button w3-margin" formnovalidate>CANCEL</button>
+					<button id="confirm" value="confirm" form="form" class="w3-button w3-margin">CONFIRM</button>
+				</div>
+			</dialog>
+		</template>
+
 	</template>
 </pool-card>
 {{end}}
