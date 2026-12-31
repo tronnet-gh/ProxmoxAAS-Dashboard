@@ -57,12 +57,12 @@ class PoolCard extends HTMLElement {
 			initialMembers.push(input.value);
 		});
 
-		const d = dialog(template, async (result, form) => {
+		dialog(template, async (result, form) => {
 			if (result === "confirm") {
 				const body = {
 					config: form.get("config")
 				};
-				const response = await requestAPI(`/access/pools/${encodeURIComponent(this.name)}/modify`, "POST", config);
+				const response = await requestAPI(`/access/pools/${encodeURIComponent(this.name)}/modify`, "POST", body);
 				if (response.status !== 200) {
 					error(`Attempted to modify pool ${this.name} but got: ${response.status} ${response.error !== undefined ? response.error : ""}`);
 				}

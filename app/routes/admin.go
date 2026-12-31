@@ -167,7 +167,7 @@ func GetAdminPools(auth paas.Auth) (map[string]AdminPool, []AdminResourceHeader,
 		pool.ClientGroups = []paas.Group{}
 		pool.AdminGroups = []paas.Group{}
 		for _, group := range pool.Groups {
-			if group.IsAdmin == true {
+			if group.IsAdmin {
 				pool.AdminGroups = append(pool.AdminGroups, group)
 			} else {
 				pool.ClientGroups = append(pool.ClientGroups, group)

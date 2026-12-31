@@ -32,7 +32,7 @@ export async function setupClientSync (callback) {
 				callback();
 			}
 			else if (message.startsWith("ack")) {
-				const x = message.split(" ")
+				const x = message.split(" ");
 				if (x.length !== 2) {
 					error("clientsync: recieved malformed ack message from server, closing socket.");
 					socket.close();
